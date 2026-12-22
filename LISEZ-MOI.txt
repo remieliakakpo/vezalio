@@ -1,0 +1,80 @@
+SITE VEZALIO : MISE EN LIGNE ET RÉGLAGES
+========================================
+Version du 21 décembre 2026.
+Vezalio est un site à part, avec son propre dépôt GitHub et son propre
+projet Vercel. Il ne remplace rien sur le site Ouradigi.
+
+
+1. METTRE EN LIGNE (une seule fois)
+-----------------------------------
+  1. Décompressez vezalio-site.zip.
+  2. Sur https://github.com, cliquez « New repository », nommez-le
+     « vezalio », laissez-le vide, puis « Create repository ».
+  3. Cliquez « uploading an existing file », ouvrez le dossier vezalio-site,
+     sélectionnez TOUT son contenu (Ctrl + A) et glissez-le dans la page.
+     index.html doit être à la racine, à côté des dossiers css, js et fonts.
+     Cliquez « Commit changes ».
+  4. Sur https://vercel.com : « Add New » > « Project », choisissez le dépôt
+     « vezalio ». Project Name : vezalio (tout en minuscules).
+     Framework Preset : Other. Cliquez « Deploy ».
+  5. Vérifiez l'adresse donnée par Vercel. Si « vezalio » est déjà pris,
+     Vercel donne une autre adresse : il faut alors remplacer
+     https://vezalio.vercel.app partout dans les deux sites (partie 5).
+  6. Une fois Vezalio en ligne, mettez à jour le site Ouradigi : son bouton
+     « Découvrir Vezalio » mène à https://vezalio.vercel.app.
+
+
+2. PAIEMENT (À COMPLÉTER)
+-------------------------
+Tout est en haut de js/main.js, dans le bloc « PAIEMENT ».
+  - INTERAC : écrivez l'email ou le numéro qui reçoit les virements entre
+    les guillemets de contact, et le nom du titulaire. Exemple :
+      interac: { contact: 'nom@exemple.com', titulaire: 'Prénom Nom' },
+    Tant que c'est vide, le bouton Interac propose au client de demander les
+    coordonnées sur WhatsApp : le site peut donc être mis en ligne avant.
+  - TAPTAP SEND : les deux numéros sont déjà en place. Ajoutez le nom du
+    titulaire, que l'expéditeur doit indiquer dans l'application.
+  - Les coordonnées s'affichent seulement après un clic. Cela limite le
+    spam, mais ce fichier reste public : n'y mettez jamais de mot de passe,
+    ni la réponse à une question de sécurité Interac.
+
+
+3. PRIX ET CONTENU DES PACKS
+----------------------------
+Dans index.html, cherchez « PACKS ». Chaque prix est écrit en trois
+monnaies : data-cad (Canada), data-fcfa (Afrique de l'Ouest) et data-eur
+(ailleurs). Modifiez les trois, et le texte affiché juste après.
+Les prix en dollars sont aussi en haut du fichier, pour Google ("price").
+Le prix du pack Lancement apparaît aussi sur le site Ouradigi (carte
+« Vezalio » dans index.html).
+Pour tester une monnaie : ajoutez ?zone=cad, ?zone=fcfa ou ?zone=eur à la
+fin de l'adresse.
+
+« Tarif de lancement. Ensuite : 250 $ » : ce deuxième prix doit être celui
+que vous appliquerez vraiment. Il n'est pas barré exprès : au Canada, un
+prix barré doit être un prix réellement pratiqué (Bureau de la concurrence).
+
+
+4. FORMULAIRE « OFFRE SUR MESURE »
+----------------------------------
+Le visiteur choisit l'email ou WhatsApp. Sa messagerie s'ouvre avec la
+demande déjà écrite, il n'a plus qu'à l'envoyer. Si aucune messagerie n'est
+installée, il peut copier sa demande. Rien n'est enregistré sur le site.
+Email et WhatsApp : EMAIL et NUMERO_WHATSAPP dans js/main.js, et les liens
+de index.html et 404.html.
+
+
+5. CHANGER D'ADRESSE
+--------------------
+Remplacez https://vezalio.vercel.app par la nouvelle adresse dans
+index.html, sitemap.xml, robots.txt et .well-known/security.txt, puis dans
+index.html du site Ouradigi (4 endroits). vezalio.ouradigi.com sera
+possible dès que vous aurez acheté le domaine ouradigi.com.
+
+
+6. SÉCURITÉ
+-----------
+Mêmes protections que le site Ouradigi (vercel.json pour Vercel, .htaccess
+pour LWS). N'ajoutez pas de <script> directement dans index.html : la
+protection le bloquerait. Activez la double authentification sur GitHub,
+Vercel et Gmail.
