@@ -95,12 +95,13 @@
   var calme = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var cadre = document.querySelector('.cadre');
 
-  // --- Points lumineux qui scintillent (moins nombreux sur téléphone)
+  // --- Quelques points qui scintillent doucement (moins nombreux sur téléphone)
   var ciel = document.querySelector('.ciel');
-  for (var i = 0, nb = window.innerWidth < 700 ? 9 : 18; ciel && i < nb; i++) {
+  for (var i = 0, nb = window.innerWidth < 700 ? 3 : 6; ciel && i < nb; i++) {
     var et = document.createElement('span');
     et.className = 'etoile' + (i % 3 === 0 ? ' bl' : '');
-    et.style.left = (Math.random() * 100) + '%'; et.style.top = (Math.random() * 100) + '%';
+    et.style.left = (i % 2 ? 80 + Math.random() * 18 : 2 + Math.random() * 18) + '%'; // sur les côtés, jamais derrière le texte
+    et.style.top = (Math.random() * 100) + '%';
     et.style.setProperty('--t', (2 + Math.random() * 3).toFixed(2) + 's');
     et.style.setProperty('--dl', (-Math.random() * 4).toFixed(2) + 's');
     ciel.appendChild(et);

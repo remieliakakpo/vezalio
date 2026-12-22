@@ -510,11 +510,16 @@ h2 em.accent { background: linear-gradient(var(--jaune), var(--jaune)) no-repeat
 .cadre { background-image: none; --mx: 50%; --my: 30%; }
 .cadre .hero-contenu { max-width: 640px; }
 .cadre h1 { font-size: clamp(2rem, 5.6vw, 3.4rem); }
-.trame { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(color-mix(in srgb, var(--titre) 20%, transparent) 1.3px, transparent 1.6px); background-size: 22px 22px; }
-.trame-jaune { background-image: radial-gradient(var(--jaune) 2.2px, transparent 2.6px);
-  -webkit-mask-image: radial-gradient(190px circle at var(--mx) var(--my), #000, transparent); mask-image: radial-gradient(190px circle at var(--mx) var(--my), #000, transparent); }
-.points-fond { background-image: radial-gradient(color-mix(in srgb, var(--titre) 11%, transparent) 1.2px, transparent 1.5px); background-size: 22px 22px; }
-.etoile { width: 5px; height: 5px; }
+/* Trame très discrète, effacée derrière le texte. Pour la doser : changer 9% (intensité) et 30px (écart). */
+.trame { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(color-mix(in srgb, var(--titre) 9%, transparent) 1px, transparent 1.4px); background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 55%, #000 100%); }
+.trame-jaune { background-image: radial-gradient(var(--jaune) 1.1px, transparent 1.5px); opacity: 0; transition: opacity .4s;
+  -webkit-mask-image: radial-gradient(130px circle at var(--mx) var(--my), #000, transparent); mask-image: radial-gradient(130px circle at var(--mx) var(--my), #000, transparent); }
+@media (hover: hover) { .cadre:hover .trame-jaune { opacity: .45; } }
+.cadre::after { background: radial-gradient(circle, color-mix(in srgb, var(--jaune) 7%, transparent), transparent 65%); }
+.ciel .etoile { width: 3px; height: 3px; box-shadow: 0 0 5px 1px color-mix(in srgb, var(--jaune) 30%, transparent); animation-name: scintille-doux; }
+.ciel .etoile.bl { box-shadow: none; }
+@keyframes scintille-doux { 50% { opacity: .6; } }
 .vivant.pause *, .vivant.pause *::before, .vivant.pause *::after { animation-play-state: paused !important; }
 
 /* Éléments flottants */
@@ -541,8 +546,7 @@ h2 em.accent { background: linear-gradient(var(--jaune), var(--jaune)) no-repeat
 @media (min-width: 1100px) and (max-width: 1239px) { .cadre .hero-contenu { max-width: 540px; } .cadre h1 { font-size: 3rem; } }
 /* Téléphone et tablette : le post-it et le planning passent sous les boutons */
 @media (max-width: 1099px) {
-  .cadre { padding-bottom: 40px; --my: 86%; }
-  .trame-jaune { opacity: .6; }
+  .cadre { padding-bottom: 40px; }
   .decor { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 40px; }
   .calque.c1, .calque.c3 { display: block; position: relative; }
   .decor .post-it { width: 124px; padding: 18px 12px 12px; font-size: .8rem; } .decor .planning { width: 168px; padding: 11px; }
