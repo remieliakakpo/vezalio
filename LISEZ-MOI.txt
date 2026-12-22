@@ -1,6 +1,6 @@
 SITE VEZALIO : MISE EN LIGNE ET RÉGLAGES
 ========================================
-Version du 21 décembre 2026.
+Version du 22 décembre 2026 : animations, essai de miniature, logos de paiement.
 Vezalio est un site à part, avec son propre dépôt GitHub et son propre
 projet Vercel. Il ne remplace rien sur le site Ouradigi.
 
@@ -12,7 +12,7 @@ projet Vercel. Il ne remplace rien sur le site Ouradigi.
      « vezalio », laissez-le vide, puis « Create repository ».
   3. Cliquez « uploading an existing file », ouvrez le dossier vezalio-site,
      sélectionnez TOUT son contenu (Ctrl + A) et glissez-le dans la page.
-     index.html doit être à la racine, à côté des dossiers css, js et fonts.
+     index.html doit être à la racine, à côté des dossiers css, js, fonts et images.
      Cliquez « Commit changes ».
   4. Sur https://vercel.com : « Add New » > « Project », choisissez le dépôt
      « vezalio ». Project Name : vezalio (tout en minuscules).
@@ -32,7 +32,7 @@ Tout est en haut de js/main.js, dans le bloc « PAIEMENT ».
       interac: { contact: 'nom@exemple.com', titulaire: 'Prénom Nom' },
     Tant que c'est vide, le bouton Interac propose au client de demander les
     coordonnées sur WhatsApp : le site peut donc être mis en ligne avant.
-  - TAPTAP SEND : les deux numéros sont déjà en place. Ajoutez le nom du
+  - TAPTAP SEND : le numéro Togocel (91 12 75 84) est déjà en place. Ajoutez le nom du
     titulaire, que l'expéditeur doit indiquer dans l'application.
   - Les coordonnées s'affichent seulement après un clic. Cela limite le
     spam, mais ce fichier reste public : n'y mettez jamais de mot de passe,
@@ -78,3 +78,12 @@ Mêmes protections que le site Ouradigi (vercel.json pour Vercel, .htaccess
 pour LWS). N'ajoutez pas de <script> directement dans index.html : la
 protection le bloquerait. Activez la double authentification sur GitHub,
 Vercel et Gmail.
+
+
+7. ANIMATIONS ET ESSAI DE MINIATURE
+-----------------------------------
+  - Idées proposées par « Donnez-moi une idée » : liste IDEES dans js/main.js.
+  - Texte du post-it, du planning et du bandeau défilant : dans index.html.
+  - Logos de paiement : images/interac.png et images/taptap-send.png.
+  - Les animations s'arrêtent pour les visiteurs qui ont réglé leur appareil
+    sur « réduire les animations ».

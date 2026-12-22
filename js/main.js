@@ -11,10 +11,9 @@
   var PAIEMENT = {
     interac: { contact: '', titulaire: '' },
     taptap: {
-      titulaire: '', // nom exact enregistré sur les comptes mobiles (demandé par Taptap Send)
+      titulaire: '', // nom exact enregistré sur le compte mobile (demandé par Taptap Send)
       numeros: [
-        { operateur: 'Mixx by Yas (ex T-Money)', numero: '+228 91 12 75 84' },
-        { operateur: 'Moov Money', numero: '+228 98 00 04 93' }
+        { operateur: 'Togocel (Mixx by Yas, ex T-Money)', numero: '+228 91 12 75 84' }
       ]
     }
   };
@@ -90,6 +89,84 @@
   majDefilement();
 
 
+
+  // ===================== PARTIE LUDIQUE =====================
+  // Rien ne bouge si le visiteur a demandé moins d'animations sur son appareil.
+  var calme = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var cadre = document.querySelector('.cadre');
+
+  // --- Points lumineux qui scintillent (moins nombreux sur téléphone)
+  var ciel = document.querySelector('.ciel');
+  for (var i = 0, nb = window.innerWidth < 700 ? 9 : 18; ciel && i < nb; i++) {
+    var et = document.createElement('span');
+    et.className = 'etoile' + (i % 3 === 0 ? ' bl' : '');
+    et.style.left = (Math.random() * 100) + '%'; et.style.top = (Math.random() * 100) + '%';
+    et.style.setProperty('--t', (2 + Math.random() * 3).toFixed(2) + 's');
+    et.style.setProperty('--dl', (-Math.random() * 4).toFixed(2) + 's');
+    ciel.appendChild(et);
+  }
+
+  // --- Les points s'allument autour de la souris (ou du doigt) et les éléments flottants la suivent un peu
+  if (cadre && !calme) {
+    var calques = Array.prototype.slice.call(cadre.querySelectorAll('[data-prof]')), prevu = false, px = 0, py = 0;
+    var bouge = function () {
+      prevu = false;
+      var r = cadre.getBoundingClientRect(), x = px - r.left, y = py - r.top;
+      cadre.style.setProperty('--mx', x + 'px'); cadre.style.setProperty('--my', y + 'px');
+      if (window.innerWidth < 1100) return;
+      calques.forEach(function (c) {
+        var p = +c.getAttribute('data-prof');
+        c.style.transform = 'translate(' + ((x / r.width - .5) * -p).toFixed(1) + 'px,' + ((y / r.height - .5) * -p).toFixed(1) + 'px)';
+      });
+    };
+    cadre.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!prevu) { prevu = true; requestAnimationFrame(bouge); } });
+  }
+
+  // --- Animations en pause quand le bloc n'est plus à l'écran (économise la batterie)
+  if ('IntersectionObserver' in window) {
+    var veille = new IntersectionObserver(function (l) { l.forEach(function (e) { e.target.classList.toggle('pause', !e.isIntersecting); }); });
+    chaque('.vivant', function (b) { veille.observe(b); });
+  }
+
+  // --- Petits carrés qui jaillissent d'un bouton
+  function jaillir(el) {
+    if (calme || !el.animate) return;
+    var r = el.getBoundingClientRect(), couleurs = ['#FFB703', '#1D4ED8', '#FFD66B'];
+    for (var n = 0; n < 14; n++) (function (n) {
+      var s = document.createElement('i'), a = Math.PI * 2 * n / 14, d = 45 + Math.random() * 55;
+      s.className = 'jet'; s.style.background = couleurs[n % 3];
+      s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+      document.body.appendChild(s);
+      s.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d * 1.5 + 'px,' + Math.sin(a) * d + 'px) rotate(200deg) scale(.2)', opacity: 0 }],
+        { duration: 700, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = function () { s.remove(); };
+    })(n);
+  }
+
+  // --- Essai de miniature : titre, nom et couleurs changent en direct (rien n'est envoyé ni enregistré)
+  var kit = document.getElementById('kit'), champTitre = document.getElementById('essai-titre'), champNom = document.getElementById('essai-nom');
+  if (kit && champTitre && champNom) {
+    var IDEES = ['Mon plus gros raté', 'J\'ai tout quitté', 'La vérité sur mon métier', 'Ce que personne ne dit', '7 jours sans téléphone', 'Mon premier client', 'Pourquoi j\'ai dit non'];
+    var idee = -1;
+    var dessiner = function () {
+      var t = champTitre.value.trim() || champTitre.placeholder, b = document.getElementById('kit-titre'), s = document.getElementById('kit-short');
+      b.textContent = t; b.classList.toggle('long', t.length > 18);
+      // le dernier mot est surligné, comme un sous-titre de short
+      var k = t.lastIndexOf(' '), m = document.createElement('i');
+      s.textContent = k > 0 ? t.slice(0, k + 1) : ''; m.textContent = t.slice(k + 1); s.appendChild(m); s.classList.toggle('long', t.length > 18);
+      document.getElementById('kit-nom').textContent = champNom.value.trim() || champNom.placeholder;
+    };
+    var sauter = function () { kit.classList.remove('saute'); void kit.offsetWidth; kit.classList.add('saute'); };
+    champTitre.addEventListener('input', dessiner); champNom.addEventListener('input', dessiner);
+    chaque('.palettes button', function (b) {
+      b.addEventListener('click', function () {
+        chaque('.palettes button', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        kit.setAttribute('data-palette', b.getAttribute('data-palette')); sauter();
+      });
+    });
+    document.getElementById('essai-idee').addEventListener('click', function () {
+      idee = (idee + 1) % IDEES.length; champTitre.value = IDEES[idee]; dessiner(); sauter(); jaillir(this);
+    });
+  }
 
   // --- Halo qui suit la souris sur les cartes
   chaque('.carte', function (c) {
@@ -179,6 +256,7 @@
     bouton.setAttribute('data-libelle', libelle);
     function fini(ok) {
       bouton.textContent = ok ? 'Copié' : 'Copie impossible';
+      if (ok) jaillir(bouton);
       setTimeout(function () { bouton.textContent = libelle; }, 2000);
     }
     function secours() {
@@ -195,6 +273,7 @@
   // --- « Choisir ce pack » : le message WhatsApp contient le prix que le visiteur a sous les yeux
   chaque('[data-pack]', function (a) {
     a.addEventListener('click', function () {
+      jaillir(a);
       var prix = a.parentNode.querySelector('.montant');
       a.href = lienWhatsApp('Bonjour Vezalio, je suis intéressé(e) par le pack ' + a.getAttribute('data-pack') + ', à ' +
         prix.textContent.replace(/\s+/g, ' ').trim() + '.\n\nMa chaîne : ');
@@ -226,7 +305,7 @@
         coord.appendChild(creer('p', '', 'Dans l\'application de votre banque, choisissez Virement Interac et envoyez le montant convenu à :'));
         lignePaiement('Interac', infos.contact, infos.contact);
       } else {
-        coord.appendChild(creer('p', '', 'Dans l\'application Taptap Send, choisissez le Togo, puis l\'un de ces deux comptes :'));
+        coord.appendChild(creer('p', '', 'Dans l\'application Taptap Send, choisissez le Togo, puis envoyez le montant convenu à ce numéro :'));
         infos.numeros.forEach(function (n) { lignePaiement(n.operateur, n.numero, n.numero.replace(/\s/g, '')); });
       }
       if (infos.titulaire) lignePaiement('Au nom de', infos.titulaire, infos.titulaire);
